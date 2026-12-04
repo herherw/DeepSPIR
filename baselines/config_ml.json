@@ -1,0 +1,46 @@
+{
+  "data": {
+    "pairs_tsv": "../data/pairs.tsv",
+    "reference_fold_dir": "../data/splits",
+    "pro1_sequence_csv": "../data/srnase_sequences.tsv",
+    "pro2_sequence_csv": "../data/slf_sequences.tsv",
+    "pro1_esmc_npy": "../artifacts/features/pro1_esmc_raw.npy",
+    "pro2_esmc_npy": "../artifacts/features/pro2_esmc_raw.npy"
+  },
+  "experiment": {
+    "output_dir": "../outputs/comparison_ml",
+    "standard_output_dir": "../outputs/comparison_ml",
+    "split_mode": "existing_folds",
+    "outer_folds": 5,
+    "random_seed": 124,
+    "save_models": false,
+    "make_plots": true
+  },
+  "feature_sets": [
+    "aac_dpc",
+    "esmc_mean",
+    "aac_dpc_esmc_mean"
+  ],
+  "models": [
+    "logistic_regression",
+    "linear_svm",
+    "decision_tree"
+  ],
+  "fixed_parameters": {
+    "logistic_regression": {
+      "C": 1.0,
+      "solver": "liblinear",
+      "class_weight": "balanced",
+      "max_iter": 5000
+    },
+    "linear_svm": {
+      "C": 1.0,
+      "kernel": "linear",
+      "class_weight": "balanced",
+      "probability": false,
+      "dual": false,
+      "max_iter": 50000
+    },
+    "decision_tree": {}
+  }
+}

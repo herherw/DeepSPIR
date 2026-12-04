@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+outputs/
+prediction_results/
+artifacts/
+*.pkl
+*.pt
+*.pth
+
+# Extracted paper results are archived in the companion Zenodo deposit.
+/results/

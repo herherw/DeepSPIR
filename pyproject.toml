@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepspir"
+version = "1.0.0"
+description = "S-RNase/SLF recognition specificity prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+esmc = ["esm>=3.1,<4"]
+
+[project.scripts]
+deepspir-train = "deepspir.cli:train_main"
+deepspir-predict = "deepspir.cli:predict_main"
+deepspir-prepare-esmc-features = "deepspir.cli:prepare_esmc_features_main"
+
+[tool.setuptools]
+packages = ["deepspir"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
